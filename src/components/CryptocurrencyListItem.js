@@ -84,9 +84,18 @@ const SwipeRightActionContent = ({ dragX, isWatched, onSwipeStateChange }) => {
 };
 
 const CryptocurrencyListItem = ({ currency, index, onPress }) => {
-  const { name, symbol, current_price, price_change_24h, image, sparkline_in_7d } = currency;
+  const { name, symbol, current_price, price_change_24h, price_change_percentage_24h, image, sparkline_in_7d } = currency;
+  const changePercent =
+    typeof price_change_percentage_24h === "number" && Number.isFinite(price_change_percentage_24h)
+      ? price_change_percentage_24h
+      : null;
+  const changeIsNegative = (changePercent ?? price_change_24h ?? 0) < 0;
+  const changeLabel =
+    changePercent == null
+      ? "—"
+      : `${changePercent >= 0 ? "+" : ""}${changePercent.toFixed(2)}%`;
   const [previousPrice, setPreviousPrice] = useState(current_price);
-  const [previousChange, setPreviousChange] = useState(price_change_24h);
+  const [previousChange, setPreviousChange] = useState(changePercent);
   const { isDarkMode } = useTheme();
   const { toggleCoinInList, activeListId, isInWatchlist, addCoinToList, removeCoinFromList } = useWatchlist();
   const isWatched = isInWatchlist(currency.id);
@@ -108,7 +117,7 @@ const CryptocurrencyListItem = ({ currency, index, onPress }) => {
   }, [current_price]);
 
   useEffect(() => {
-    if (previousChange !== price_change_24h && typeof price_change_24h === 'number') {
+    if (previousChange !== changePercent && typeof changePercent === "number") {
       Animated.sequence([
         Animated.timing(changeFlashAnim, {
           toValue: 1,
@@ -135,9 +144,9 @@ const CryptocurrencyListItem = ({ currency, index, onPress }) => {
         }),
       ]).start();
 
-      setPreviousChange(price_change_24h);
+      setPreviousChange(changePercent);
     }
-  }, [price_change_24h]);
+  }, [changePercent]);
   
   const renderLeftActions = (progress, dragX) => {
       const scale = dragX.interpolate({
@@ -255,7 +264,7 @@ const CryptocurrencyListItem = ({ currency, index, onPress }) => {
             <Animated.View 
                 style={[
                 styles.changeIndicator, 
-                price_change_24h < 0 ? 
+                changeIsNegative ? 
                     { backgroundColor: currentTheme.indicators?.negativeBg || theme.colors.indicators.negativeBg } : 
                     { backgroundColor: currentTheme.indicators?.positiveBg || theme.colors.indicators.positiveBg },
                 { transform: [{ scale: changeScaleAnim }] }
@@ -268,16 +277,16 @@ const CryptocurrencyListItem = ({ currency, index, onPress }) => {
                     color: changeFlashAnim.interpolate({
                         inputRange: [0, 1],
                         outputRange: [
-                        price_change_24h < 0 ? 
+                        changeIsNegative ? 
                             (currentTheme.indicators?.negative || theme.colors.indicators.negative) : 
                             (currentTheme.indicators?.positive || theme.colors.indicators.positive),
-                        price_change_24h < 0 ? '#ff6b6b' : '#51cf66' // Brighter colors for flash
+                        changeIsNegative ? '#ff6b6b' : '#51cf66' // Brighter colors for flash
                         ]
                     })
                     }
                 ]}
                 >
-                {price_change_24h >= 0 ? '+' : ''}{price_change_24h.toFixed(2)}%
+                {changeLabel}
                 </Animated.Text>
             </Animated.View>
             </View>

@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import theme from '../theme/theme';
+import LottieButton from './LottieButton';
 
 // Wallet options with icons
 const WALLET_OPTIONS = [
@@ -41,40 +42,43 @@ const WalletOption = ({ wallet, currentTheme, onPress }) => {
   const [imageError, setImageError] = React.useState(false);
 
   return (
-    <TouchableOpacity
-      style={[styles.walletOption, { backgroundColor: currentTheme.background.secondary }]}
+    <LottieButton
+      variant="secondary"
       onPress={onPress}
-      activeOpacity={0.7}
+      accessibilityLabel={wallet.name}
+      style={[styles.walletOption, { backgroundColor: currentTheme.background.secondary }]}
     >
-      <View style={[styles.walletIconContainer, { backgroundColor: currentTheme.background.tertiary }]}>
-        {!imageError ? (
-          <Image
-            source={{ uri: wallet.icon }}
-            style={styles.walletIcon}
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <Ionicons
-            name={wallet.iconFallback}
-            size={28}
-            color={currentTheme.brand?.primary || theme.colors.brand.primary}
-          />
-        )}
+      <View style={styles.walletOptionContent}>
+        <View style={[styles.walletIconContainer, { backgroundColor: currentTheme.background.tertiary }]}>
+          {!imageError ? (
+            <Image
+              source={{ uri: wallet.icon }}
+              style={styles.walletIcon}
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <Ionicons
+              name={wallet.iconFallback}
+              size={28}
+              color={currentTheme.brand?.primary || theme.colors.brand.primary}
+            />
+          )}
+        </View>
+        <View style={styles.walletInfo}>
+          <Text style={[styles.walletName, { color: currentTheme.text.primary }]}>
+            {wallet.name}
+          </Text>
+          <Text style={[styles.walletDescription, { color: currentTheme.text.secondary }]}>
+            {wallet.description}
+          </Text>
+        </View>
+        <Ionicons
+          name="chevron-forward"
+          size={20}
+          color={currentTheme.text.muted}
+        />
       </View>
-      <View style={styles.walletInfo}>
-        <Text style={[styles.walletName, { color: currentTheme.text.primary }]}>
-          {wallet.name}
-        </Text>
-        <Text style={[styles.walletDescription, { color: currentTheme.text.secondary }]}>
-          {wallet.description}
-        </Text>
-      </View>
-      <Ionicons
-        name="chevron-forward"
-        size={20}
-        color={currentTheme.text.muted}
-      />
-    </TouchableOpacity>
+    </LottieButton>
   );
 };
 
@@ -194,11 +198,17 @@ const styles = StyleSheet.create({
     gap: theme.spacing.md,
   },
   walletOption: {
+    paddingVertical: theme.spacing.md,
+    paddingHorizontal: theme.spacing.md,
+    borderRadius: theme.borderRadius.lg,
+    borderWidth: 0,
+    alignItems: "stretch",
+    ...theme.shadows.subtle,
+  },
+  walletOptionContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: theme.spacing.lg,
-    borderRadius: theme.borderRadius.lg,
-    ...theme.shadows.subtle,
+    width: '100%',
   },
   walletIconContainer: {
     width: 48,

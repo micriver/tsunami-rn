@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import theme from '../theme/theme';
 import ConnectWalletModal from '../components/ConnectWalletModal';
 import { PortfolioSkeleton } from '../components/SkeletonLoader';
+import LottieButton from '../components/LottieButton';
 
 // Demo holdings data
 const DEMO_HOLDINGS = [
@@ -163,18 +164,18 @@ export default function PortfolioScreen() {
       <View style={[styles.container, { backgroundColor: currentTheme.background.primary }]}>
         <PortfolioSkeleton />
         <View style={styles.buttonSection}>
-          <TouchableOpacity
-            style={styles.primaryButton}
+          <LottieButton
+            title="Connect Wallet"
+            variant="primary"
             onPress={handleConnectWallet}
-          >
-            <Ionicons
-              name="scan-outline"
-              size={20}
-              color="#ffffff"
-              style={styles.buttonIcon}
-            />
-            <Text style={styles.primaryButtonText}>Connect Wallet</Text>
-          </TouchableOpacity>
+            icon={
+              <Ionicons
+                name="scan-outline"
+                size={20}
+                color="#ffffff"
+              />
+            }
+          />
         </View>
         <ConnectWalletModal
           visible={isWalletModalVisible}
@@ -236,18 +237,18 @@ export default function PortfolioScreen() {
       </ScrollView>
 
       <View style={styles.buttonSection}>
-        <TouchableOpacity
-          style={styles.primaryButton}
+        <LottieButton
+          title="Connect Wallet"
+          variant="primary"
           onPress={handleConnectWallet}
-        >
-          <Ionicons
-            name="scan-outline"
-            size={20}
-            color="#ffffff"
-            style={styles.buttonIcon}
-          />
-          <Text style={styles.primaryButtonText}>Connect Wallet</Text>
-        </TouchableOpacity>
+          icon={
+            <Ionicons
+              name="scan-outline"
+              size={20}
+              color="#ffffff"
+            />
+          }
+        />
       </View>
 
       <ConnectWalletModal

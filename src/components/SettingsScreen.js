@@ -17,6 +17,7 @@ import { StatusBar } from "expo-status-bar";
 import theme from "../theme/theme";
 import { useTheme } from "../context/ThemeContext";
 import { useWatchlist } from "../context/WatchlistContext";
+import LottieButton from "./LottieButton";
 
 const { height } = Dimensions.get("window");
 
@@ -329,12 +330,22 @@ const SettingsScreen = ({ onClose, onLogout, isDarkMode, onThemeToggle, onOpenWa
 
         {/* Logout Section */}
         <View style={styles.section}>
-          <TouchableOpacity
+          <LottieButton
+            title="Logout"
+            variant="secondary"
             style={[
               styles.settingsItem,
               styles.logoutItem,
               { backgroundColor: currentTheme.background.secondary },
             ]}
+            textStyle={{ color: currentIndicators.negative }}
+            icon={
+              <MaterialIcons
+                name="logout"
+                size={24}
+                color={currentIndicators.negative}
+              />
+            }
             onPress={() => {
               Alert.alert(
                 "Logout",
@@ -352,23 +363,7 @@ const SettingsScreen = ({ onClose, onLogout, isDarkMode, onThemeToggle, onOpenWa
                 ]
               );
             }}
-          >
-            <View style={styles.settingsItemLeft}>
-              <MaterialIcons
-                name='logout'
-                size={24}
-                color={currentIndicators.negative}
-                style={styles.settingsIcon}
-              />
-              <View style={styles.settingsTextContainer}>
-                <Text
-                  style={[styles.settingsTitle, { color: currentIndicators.negative }]}
-                >
-                  Logout
-                </Text>
-              </View>
-            </View>
-          </TouchableOpacity>
+          />
         </View>
 
         {/* Bottom spacing */}

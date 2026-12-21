@@ -160,9 +160,13 @@ const NewsTicker = ({ isLoginScreen = false }) => {
         styles.container,
         isLoginScreen ? styles.loginContainer : styles.mainContainer,
         {
-          backgroundColor: isDarkMode
-            ? currentTheme.background.tertiary || "#1a1a1a"
-            : "#f8f9fa", // Slightly lighter for light mode
+          backgroundColor: isLoginScreen
+            ? isDarkMode
+              ? "rgba(11, 31, 36, 0.42)"
+              : "rgba(255, 255, 255, 0.55)"
+            : isDarkMode
+              ? currentTheme.background.tertiary
+              : theme.colors.background.secondary,
         },
       ]}
     >

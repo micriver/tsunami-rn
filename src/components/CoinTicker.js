@@ -81,7 +81,15 @@ const CoinTicker = ({ direction = "left", isLoginScreen = false }) => {
       style={[
         styles.container,
         isLoginScreen ? styles.loginContainer : styles.mainContainer,
-        { backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)' }
+        {
+          backgroundColor: isLoginScreen
+            ? isDarkMode
+              ? "rgba(11, 31, 36, 0.42)"
+              : "rgba(255, 255, 255, 0.55)"
+            : isDarkMode
+              ? "rgba(255, 255, 255, 0.05)"
+              : "rgba(0, 0, 0, 0.05)",
+        }
       ]}
     >
       <Animated.View style={styles.tickerContainer}>

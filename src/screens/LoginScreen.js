@@ -3,22 +3,20 @@ import {
   View,
   Text,
   StyleSheet,
-  TouchableOpacity,
-  Dimensions,
-  // Image,
+  useWindowDimensions,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
+import { LinearGradient } from "expo-linear-gradient";
 import theme from "../theme/theme";
 import NewsTicker from "../components/NewsTicker";
 import CoinTicker from "../components/CoinTicker";
+import OceanWaveBackground from "../components/OceanWaveBackground";
+import LottieButton from "../components/LottieButton";
 import { useTheme } from "../context/ThemeContext";
-
-const { height, width } = Dimensions.get("window");
 
 export default function LoginScreen({ onLogin }) {
   const { isDarkMode } = useTheme();
-
-  // Get theme colors based on dark mode state
+  const { height } = useWindowDimensions();
   const currentTheme = isDarkMode ? theme.colors.dark : theme.colors;
 
   return (
@@ -32,19 +30,29 @@ export default function LoginScreen({ onLogin }) {
         },
       ]}
     >
-      <StatusBar style={isDarkMode ? 'light' : 'dark'} />
-      {/* <Image 
-        source={require('../../assets/wave_background.png')} 
+      <StatusBar style={isDarkMode ? "light" : "dark"} />
+      <OceanWaveBackground />
+
+      <LinearGradient
+        pointerEvents="none"
+        colors={
+          isDarkMode
+            ? ["rgba(0,0,0,0.55)", "rgba(11,31,36,0.08)", "rgba(0,0,0,0.62)"]
+            : ["rgba(255,255,255,0.72)", "rgba(255,255,255,0.12)", "rgba(244,251,250,0.78)"]
+        }
+        locations={[0, 0.42, 1]}
         style={StyleSheet.absoluteFill}
-        resizeMode="cover"
-      /> */}
-      {/* App Title */}
-      <View style={styles.titleSection}>
+      />
+
+      <View style={[styles.titleSection, { paddingTop: height * 0.14 }]}>
         <Text
           style={[
             styles.appTitle,
             {
-              color: currentTheme.brand?.primary || currentTheme.brand.primary,
+              color: currentTheme.brand?.primary || theme.colors.brand.primary,
+              textShadowColor: isDarkMode
+                ? "rgba(0, 255, 136, 0.28)"
+                : "rgba(27, 61, 68, 0.18)",
             },
           ]}
           numberOfLines={1}
@@ -55,37 +63,27 @@ export default function LoginScreen({ onLogin }) {
         </Text>
       </View>
 
-      {/* News Tickers */}
-      <View style={styles.tickerSection}>
+      <View style={[styles.tickerSection, { marginTop: height * 0.035 }]}>
         <NewsTicker isLoginScreen={true} />
-        <CoinTicker direction='right' isLoginScreen={true} />
+        <CoinTicker direction="right" isLoginScreen={true} />
       </View>
 
-      {/* Login Buttons Section */}
       <View style={styles.buttonSection}>
-        {/* Primary Login Button */}
-        <TouchableOpacity
-          style={styles.primaryButton}
+        <LottieButton
+          title="Login"
+          variant="primary"
           onPress={() => onLogin && onLogin()}
-        >
-          <Text style={styles.primaryButtonText}>Login</Text>
-        </TouchableOpacity>
-
-        {/* Secondary Sign Up Button */}
-        <TouchableOpacity
-          style={styles.secondaryButton}
+        />
+        <LottieButton
+          title="Create Account"
+          variant="secondary"
           onPress={() => console.log("Sign up pressed")}
-        >
-          <Text style={styles.secondaryButtonText}>Create Account</Text>
-        </TouchableOpacity>
-
-        {/* Tertiary Guest Access Button */}
-        <TouchableOpacity
-          style={styles.tertiaryButton}
+        />
+        <LottieButton
+          title="Continue as Guest"
+          variant="tertiary"
           onPress={() => onLogin && onLogin()}
-        >
-          <Text style={styles.tertiaryButtonText}>Continue as Guest</Text>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );
@@ -97,73 +95,28 @@ const styles = StyleSheet.create({
   },
   titleSection: {
     alignItems: "center",
-    paddingTop: height * 0.15, // Use percentage of screen height for better centering
     paddingHorizontal: theme.spacing.xl,
   },
   appTitle: {
-    fontSize: 56, // Larger title
+    fontSize: 56,
     fontWeight: theme.typography.weights.black,
-    color: theme.colors.brand.primary, // Use original brand color
     letterSpacing: 4,
     fontFamily: theme.typography.fontFamily,
     textAlign: "center",
-    numberOfLines: 1,
-    adjustsFontSizeToFit: true,
-    minimumFontScale: 0.7,
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 10,
   },
   tickerSection: {
-    flex: 1, // Take up all space between title and buttons
-    marginTop: height * 0.04, // Much less margin after title to move tickers up
-    marginBottom: theme.spacing.xxxl, // Back to original button spacing
-    justifyContent: "flex-start", // Align tickers to top of their section
-    paddingTop: theme.spacing.sm, // Small padding to move them up
+    flex: 1,
+    marginBottom: theme.spacing.xxxl,
+    justifyContent: "flex-start",
+    paddingTop: theme.spacing.sm,
   },
   buttonSection: {
     position: "absolute",
     bottom: theme.spacing.xxxl,
     left: theme.spacing.xl,
     right: theme.spacing.xl,
-  },
-  primaryButton: {
-    backgroundColor: theme.colors.accent.orange,
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing.lg,
-    paddingHorizontal: theme.spacing.xl,
-    alignItems: "center",
-    marginBottom: theme.spacing.md,
-    ...theme.shadows.subtle,
-  },
-  primaryButtonText: {
-    color: "#ffffff",
-    fontSize: theme.typography.sizes.body,
-    fontWeight: theme.typography.weights.semibold,
-    fontFamily: theme.typography.fontFamily,
-  },
-  secondaryButton: {
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 2,
-    borderColor: theme.colors.accent.orange,
-    paddingVertical: theme.spacing.lg,
-    paddingHorizontal: theme.spacing.xl,
-    alignItems: "center",
-    marginBottom: theme.spacing.md,
-    backgroundColor: "transparent",
-  },
-  secondaryButtonText: {
-    color: theme.colors.accent.orange,
-    fontSize: theme.typography.sizes.body,
-    fontWeight: theme.typography.weights.semibold,
-    fontFamily: theme.typography.fontFamily,
-  },
-  tertiaryButton: {
-    paddingVertical: theme.spacing.md,
-    paddingHorizontal: theme.spacing.xl,
-    alignItems: "center",
-  },
-  tertiaryButtonText: {
-    color: theme.colors.text.secondary,
-    fontSize: theme.typography.sizes.body,
-    fontFamily: theme.typography.fontFamily,
-    fontWeight: theme.typography.weights.medium,
+    gap: theme.spacing.md,
   },
 });
