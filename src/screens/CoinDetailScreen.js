@@ -19,6 +19,7 @@ import AnimatedPrice from "../components/AnimatedPrice";
 import { useTheme } from "../context/ThemeContext";
 import { useWatchlist } from "../context/WatchlistContext";
 import { getCoinDetails } from "../apis/coinGeckoAPI";
+import LottieButton from "../components/LottieButton";
 
 const { height, width } = Dimensions.get("window");
 
@@ -669,7 +670,9 @@ export default function CoinDetailScreen({ coin, onClose }) {
                   {/* Strip HTML tags */}
                 </Text>
                 {coinDetails.links?.homepage?.[0] && (
-                  <TouchableOpacity
+                  <LottieButton
+                    title="Official Website"
+                    variant="primary"
                     style={[
                       styles.websiteButton,
                       {
@@ -678,6 +681,10 @@ export default function CoinDetailScreen({ coin, onClose }) {
                           theme.colors.brand.primary,
                       },
                     ]}
+                    textStyle={styles.websiteButtonText}
+                    icon={
+                      <MaterialIcons name="language" size={16} color="#ffffff" />
+                    }
                     onPress={() => {
                       const url = coinDetails.links.homepage[0];
                       if (url) {
@@ -688,12 +695,7 @@ export default function CoinDetailScreen({ coin, onClose }) {
                           );
                       }
                     }}
-                  >
-                    <MaterialIcons name='language' size={16} color='#ffffff' />
-                    <Text style={styles.websiteButtonText}>
-                      Official Website
-                    </Text>
-                  </TouchableOpacity>
+                  />
                 )}
               </View>
             )}

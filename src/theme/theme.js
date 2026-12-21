@@ -80,6 +80,24 @@ export const colors = {
     bottomSection: "#FEF9F0",
   },
 
+  // Digital ocean wave palettes
+  ocean: {
+    light: {
+      sky: "#F4FBFA",
+      deep: "#1B3D44",
+      teal: "#2C7D7D",
+      highlight: "#4a90e2",
+      crest: "#C7EDEC",
+    },
+    dark: {
+      sky: "#000000",
+      deep: "#0B1F24",
+      teal: "#2C7D7D",
+      highlight: "#4a90e2",
+      crest: "#00ff88",
+    },
+  },
+
   // Transparency variations
   overlay: {
     light: "rgba(255, 255, 255, 0.1)",
